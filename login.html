@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop Records - Login</title>
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+  <nav>
+    <button class="btn-2" onclick="window.location.href='signup.html'">
+      <img src="logo.png" alt="MyShop Logo">
+      <span>MyShop Records</span>
+    </button>
+  </nav>
+
+  <div class="container">
+    <h2>Welcome Back</h2>
+    <p>Login to manage your business</p>
+
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="Username" autocomplete="off" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Password" autocomplete="off" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="login-link"> 
+      Don't have an account? <a href="signup.html">Sign Up</a>
+    </div>
+  </div>
+
+  <div class="terms">
+    By logging in you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        
+        // Get users from localStorage
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        
+        // Find matching user
+        const user = users.find(u => u.username === username && u.password === password);
+        
+        if (user) {
+            // Save current user
+            localStorage.setItem('currentUser', JSON.stringify({
+                username: user.username,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                shopName: user.shopName
+            }));
+            
+            alert('Login successful!');
+            window.location.href = 'dashboard.html';
+        } else {
+            alert('Invalid username or password!');
+        }
+    });
+  </script>
+</body>
+</html>

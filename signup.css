@@ -1,0 +1,138 @@
+ body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f7f3ff;
+  }
+
+  /* Sticky Header */
+  nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #fff;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(168, 85, 247, 0.1);
+    z-index: 100;
+  }
+  .btn-2{
+    background-color:#a786f5;
+    width: 100%;
+
+  }
+
+  nav img {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+
+  nav span {
+    font-weight: bold;
+    color: #4B0082;
+    font-size: 18px;
+  }
+
+  /* Sign-up box */
+  .container {
+    width: 400px;
+    background-color: #fff;
+    margin: 60px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+  }
+
+
+  h2 {
+    text-align: center;
+    color: #4B0082;
+    margin-bottom: 25px;
+  }
+  p{
+    text-align: center;
+    color: #040305;
+    margin-bottom: 25px;
+  
+    
+  }
+  label{
+   display: block;        /* make it take its own line */
+  margin-bottom: 4px;    /* small space between label and input */
+  font-size: 14px;
+  color: #080609;
+  font-weight: 500;
+  
+  }
+ 
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    line-height: 1;
+
+  }
+  
+
+  .name-fields {
+    display: flex;
+    gap: 5px;
+     flex-direction: column;  
+  }
+  
+  input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  
+  
+
+  button {
+    background-color: #8B5CF6;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+
+  button:hover {
+    background-color: #7C3AED;
+  }
+
+  .login-link {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .login-link a {
+    color: #8B5CF6;
+    text-decoration: none;
+  }
+
+  .login-link a:hover {
+    text-decoration: underline;
+  }
+
+  .terms {
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    margin-top: 20px;
+  }
+
+  .terms a {
+    color: #8B5CF6;
+    text-decoration: none;
+  }
+
+  .terms a:hover {
+    text-decoration: underline;
+  }

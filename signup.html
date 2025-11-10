@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop Records</title>
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+  <nav>
+    <button class="btn-2" onclick="history.back();">
+      <img src="logo.png" alt="MyShop Logo">
+      <span>MyShop Records</span>
+    </button>
+  </nav>
+
+  <div class="container">
+    <h2>Create Account</h2>
+    <p>Start managing your business today</p>
+
+    <form id="signupForm">
+      <div class="name-fields">
+        <label for="firstName">First Name</label>
+        <input id="firstName" type="text" placeholder="First Name" autocomplete="off" required >
+
+        <label for="lastName">Last Name</label>
+        <input id="lastName" type="text" placeholder="Last Name" autocomplete="off" required>
+      </div>
+
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="Username" autocomplete="off" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Password" autocomplete="off">
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input id="confirmPassword" type="password" placeholder="Confirm Password" required>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <div class="login-link"> 
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+
+  <div class="terms">
+    By signing up you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+  </div>
+
+  
+
+  <script src="script.js"></script>
+</body>
+</html>

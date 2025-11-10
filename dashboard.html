@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShop Records - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="mainNav">
+        <div class="nav-content">
+            <div class="logo">
+                <img src="logo.png" alt="MyShop Logo" style="height: 30px; margin-right: 10px; vertical-align: middle;">
+                <span>MyShop Records</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 2rem;">
+                <div id="userInfo" style="color: #9333EA; font-weight: 600;"></div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage">
+        <div class="container">
+            <h1 style="color: white; margin-bottom: 2rem; text-align: center;">Dashboard</h1>
+            
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Sales</div>
+                    <div class="stat-value" id="totalSales">Frw 0</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #7C3AED, #C026D3);">
+                    <div class="stat-label">Total Expenses</div>
+                    <div class="stat-value" id="totalExpenses">Frw 0</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #C026D3, #9333EA);">
+                    <div class="stat-label">Net Profit/Loss</div>
+                    <div class="stat-value" id="netProfit">Frw 0</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('sales')">Sales</button>
+                    <button class="tab" onclick="showTab('expenses')">Expenses</button>
+                    <button class="tab" onclick="showTab('daily')">Daily Activity</button>
+                </div>
+
+                <!-- Sales Tab -->
+                <div id="salesTab" class="tab-content active">
+                    <h3 class="card-header">Add Sale</h3>
+                    <form id="salesForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="saleDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Product/Service</label>
+                                <input type="text" id="saleProduct" placeholder="Enter product or service" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Amount (Frw)</label>
+                                <input type="number" id="saleAmount" step="0.01" placeholder="0.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Notes (Optional)</label>
+                                <input type="text" id="saleNotes" placeholder="Additional notes">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-gradient">Add Sale</button>
+                    </form>
+
+                    <h3 class="card-header" style="margin-top: 2rem;">Sales History</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Product/Service</th>
+                                    <th>Amount</th>
+                                    <th>Notes</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Expenses Tab -->
+                <div id="expensesTab" class="tab-content">
+                    <h3 class="card-header">Add Expense</h3>
+                    <form id="expensesForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="expenseDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="expenseCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Inventory">Inventory</option>
+                                    <option value="Rent">Rent</option>
+                                    <option value="Utilities">Utilities</option>
+                                    <option value="Salaries">Salaries</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Transportation">Transportation</option>
+                                    <option value="Supplies">Supplies</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" id="expenseDescription" placeholder="Enter description" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount (Frw)</label>
+                                <input type="number" id="expenseAmount" step="0.01" placeholder="0.00" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes (Optional)</label>
+                            <input type="text" id="expenseNotes" placeholder="Additional notes">
+                        </div>
+                        <button type="submit" class="btn-gradient">Add Expense</button>
+                    </form>
+
+                    <h3 class="card-header" style="margin-top: 2rem;">Expenses History</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Notes</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expensesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Daily Activity Tab -->
+                <div id="dailyTab" class="tab-content">
+                    <h3 class="card-header">Daily Activity Summary</h3>
+                    <div class="form-group" style="max-width: 300px;">
+                        <label>Select Date</label>
+                        <input type="date" id="dailyActivityDate" onchange="loadDailyActivity()">
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Daily Sales</div>
+                            <div class="stat-value" id="dailySalesTotal">Frw 0</div>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #7C3AED, #C026D3);">
+                            <div class="stat-label">Daily Expenses</div>
+                            <div class="stat-value" id="dailyExpensesTotal">Frw 0</div>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #C026D3, #9333EA);">
+                            <div class="stat-label">Daily Profit/Loss</div>
+                            <div class="stat-value" id="dailyProfit">Frw 0</div>
+                        </div>
+                    </div>
+
+                    <div id="dailyActivityContent"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Add this after the stats-grid div -->
+<div style="text-align: center; margin-bottom: 1rem;">
+    <button onclick="viewAllData()" class="btn-debug">
+        🔍 View Data in Console
+    </button>
+</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
